@@ -1,0 +1,17 @@
+Transformational AI: Analyzing Ecommerce Large Datasets for Machine Learning
+Completed by: Werner Kruger
+—————————————-
+
+Question 1: The reviews DataFrame has columns such as rating, title, text, images, asin, parent_asin, user_id, timestamp, helpful_vote, and verified_purchase. The data types include floats (e.g., rating), strings (title, text, asin, user_id), lists (images), integers (timestamp, helpful_vote), and booleans (verified_purchase). Each row is one customer review: a rating, an optional review title and text, product and user IDs, and metadata like timestamp and whether the purchase was verified.
+
+Question 2: Yes. Using `.head()` shows the first five rows in a compact, plain-text table instead of the full HTML table. That makes it easy to confirm the data loaded correctly and to scan column values without scrolling. It’s what I expected for a quick sanity check before doing further analysis.
+
+Question 3: We changed pandas display options: we set `max_columns` to None (show all columns), `width` to 1000 (wider output), and `max_colwidth` to 50 (limit column width so long text doesn’t dominate). We also used `reviews_df.head(Items_To_Print)` with `Items_To_Print = 10` so the first 10 rows are shown. Together, this makes the DataFrame easier to read in the notebook.
+
+Question 4: The Reviews dataset has one row per review (user-level): rating, review title/text, user_id, product asin, timestamp, helpful_vote, verified_purchase. The Metadata dataset has one row per product (item-level): title, average_rating, rating_number, price, features, description, images, store, categories, parent_asin, etc. So reviews describe what users said; metadata describes the product (price, title, aggregate rating) and is used to join or enrich review-level analysis.
+
+Question 5:  I find `.info()` most helpful for a quick overview: it shows column names, non-null counts, and dtypes in one place, so I can spot missing values and type issues before filtering or merging. For comparing two datasets (e.g., reviews vs metadata), looping over `.columns` and `.dtypes` is also useful to confirm alignment and structure.
+
+Question 6:  Many highly rated products (rating ≥ 4.5) are concentrated in lower price ranges; the histogram often shows a right-skewed distribution with a peak at lower prices and a long tail toward higher prices. So among top-rated items, lower-priced products are more frequent, though higher-priced items still appear.
+
+Question 7: Among the filtered set (rating ≥ 4.5), the scatterplot of price vs average_rating usually shows that rating is high across a wide range of prices—there isn’t a strong linear relationship. Ratings stay high (e.g., 4.5–5.0) whether the product is cheap or expensive, so price alone doesn’t clearly predict rating in this subset; other factors (e.g., category, brand) likely matter too.
